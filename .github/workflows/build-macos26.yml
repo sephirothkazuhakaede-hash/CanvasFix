@@ -1,0 +1,38 @@
+
+name: Build CanvasFix IPA
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+jobs:
+  build:
+    runs-on: macos-26
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build CanvasFix
+        run: |
+          xcodebuild \
+            -project CanvasApp/CanvasFix.xcodeproj \
+            -scheme CanvasFix \
+            -configuration Release \
+            -sdk iphoneos \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO
+
+      - name: Package IPA
+        run: |
+          mkdir -p Payload
+          cp -R build/Build/Products/Release-iphoneos/CanvasFix.app Payload/
+          zip -r CanvasFix.ipa Payload
+
+      - name: Upload IPA
+        uses: actions/upload-artifact@v4
+        with:
+          name: CanvasFix-IPA
+          path: CanvasFix.ipa
