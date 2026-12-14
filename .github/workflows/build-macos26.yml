@@ -1,5 +1,5 @@
 
-name: Build CanvasFix IPA
+name: Build CanvasFix IPA (macOS 26)
 
 on:
   workflow_dispatch:
