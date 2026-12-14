@@ -23,7 +23,7 @@ jobs:
             -configuration Release \
             -sdk iphoneos \
             -derivedDataPath build \
-            CODE_SIGNING_ALLOWED=NO
+            CODE_SIGNING_ALLOWED=NO \ DEAD_CODE_STRIPPING=NO
 
       - name: Package IPA
         run: |
