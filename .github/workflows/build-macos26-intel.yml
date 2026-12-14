@@ -26,6 +26,13 @@ jobs:
             CODE_SIGNING_ALLOWED=NO \
             DEAD_CODE_STRIPPING=NO
 
+      - name: Check PoC symbols
+        run: |
+          APP="build/Build/Products/Release-iphoneos/CanvasFix.app"
+          EXE=$(/usr/libexec/PlistBuddy -c "Print :CFBundleExecutable" "$APP/Info.plist")
+          echo "Checking symbols in $EXE..."
+          nm -gU "$APP/$EXE" | grep -E 'hd_connect|hd_grant|hd_fid_grant|hd_photos_grant' || echo "WARNING: No Hotd0g symbols found in executable."
+
       - name: Package IPA
         run: |
           mkdir -p Payload
